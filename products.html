@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxe for All | Luxury Sales</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, Arial, sans-serif;
+        line-height: 1.6;
+        color: #f8f4ef;
+        background: linear-gradient(135deg, #100b17, #241933 50%, #34244a);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 5vw;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .brand {
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .nav nav {
+        display: flex;
+        gap: 16px;
+        color: #d9cde8;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 5vw 48px;
+      }
+
+      .hero-card,
+      .auth-card,
+      .card,
+      .admin-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 20px;
+        padding: 20px;
+        backdrop-filter: blur(12px);
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        margin: 0 0 12px;
+      }
+
+      .hero p {
+        color: #eadff4;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(247, 178, 103, 0.18);
+        color: #ffd9b3;
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .btn {
+        display: inline-block;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: #f7b267;
+        color: #261b3b;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .tab {
+        background: transparent;
+        color: #eadff4;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+
+      .tab.active {
+        background: #f7b267;
+        color: #261b3b;
+        border-color: #f7b267;
+      }
+
+      .auth-form input,
+      .auth-form select,
+      .edit-form input,
+      .edit-form textarea {
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+      }
+
+      .price-input-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .price-input-wrap span {
+        color: #ffd9b3;
+        font-weight: 700;
+      }
+
+      .price-input-wrap input {
+        margin-bottom: 0;
+      }
+
+      .helper-text {
+        font-size: 0.9rem;
+        color: #d8cde8;
+        margin: 0 0 12px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .status {
+        margin-top: 10px;
+        font-size: 0.95rem;
+        color: #ffd9b3;
+      }
+
+      .section {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 12px 5vw 56px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        align-items: stretch;
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 100%;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .price-tag {
+        display: inline-block;
+        font-weight: 700;
+        color: #f7b267;
+      }
+
+      .old-price {
+        color: #bfb0cc;
+        text-decoration: line-through;
+        margin-left: 8px;
+      }
+
+      .meta {
+        color: #d8cde8;
+        font-size: 0.95rem;
+      }
+
+      .edit-btn,
+      .order-btn {
+        margin-top: auto;
+        width: fit-content;
+      }
+
+      footer {
+        text-align: center;
+        padding: 0 5vw 40px;
+        color: #d8cde8;
+      }
+
+      @media (max-width: 800px) {
+        .hero,
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="website.html">Luxe for All</a>
+      <nav>
+        <a href="website.html">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#auth">Account</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <p class="pill">Luxury on sale</p>
+          <h1>Discover statement pieces at irresistible prices.</h1>
+          <p>
+            Browse premium essentials, enjoy clear price tags, and manage the catalog as an admin when you sign in.
+          </p>
+        </div>
+
+        <div class="auth-card" id="auth">
+          <div class="tabs">
+            <button class="tab active" data-panel="signup">Sign up</button>
+            <button class="tab" data-panel="login">Login</button>
+          </div>
+
+          <form id="signupForm" class="auth-form">
+            <input type="text" id="signupName" placeholder="Full name" required />
+            <input type="email" id="signupEmail" placeholder="yourname@gmail.com" required />
+            <input type="password" id="signupPassword" placeholder="Password" required />
+            <select id="signupRole">
+              <option value="customer">Customer</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button class="btn btn-primary" type="submit">Create account</button>
+          </form>
+
+          <form id="loginForm" class="auth-form hidden">
+            <input type="email" id="loginEmail" placeholder="yourname@gmail.com" required />
+            <input type="password" id="loginPassword" placeholder="Password" required />
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+
+          <p class="helper-text">Gmail addresses are supported for both sign up and login.</p>
+          <div class="status" id="statusMessage">Create an account or log in to access admin editing.</div>
+          <button id="logoutBtn" class="btn btn-secondary hidden">Log out</button>
+        </div>
+      </section>
+
+      <section id="collection" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Luxury items on sale</h2>
+            <p>Every item includes a sale price tag and premium details.</p>
+          </div>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <section id="adminSection" class="section hidden">
+        <div class="admin-card">
+          <h3>Admin edit panel</h3>
+          <form id="editForm" class="edit-form">
+            <input type="hidden" id="editId" />
+            <input type="text" id="editName" placeholder="Item name" required />
+            <input type="text" id="editCategory" placeholder="Category" />
+            <input type="url" id="editImage" placeholder="Image URL (optional)" />
+            <div class="price-input-wrap">
+              <span>₦</span>
+              <input type="number" id="editPrice" placeholder="Sale price" required />
+            </div>
+            <div class="price-input-wrap">
+              <span>₦</span>
+              <input type="number" id="editOldPrice" placeholder="Original price" />
+            </div>
+            <textarea id="editDescription" rows="3" placeholder="Description"></textarea>
+            <div class="tabs">
+              <button class="btn btn-primary" type="submit">Save product</button>
+              <button id="newProductBtn" class="btn btn-secondary" type="button">New product</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Luxe for All. Premium living, made approachable.</p>
+    </footer>
+
+    <script>
+      const storageKeys = {
+        users: 'luxeUsers',
+        products: 'luxeProducts',
+        currentUser: 'luxeCurrentUser'
+      };
+
+      const defaultProducts = [
+        {
+          id: 1,
+          name: 'Velvet Lounge Chair',
+          price: 1290,
+          oldPrice: 1590,
+          description: 'Soft velvet framing for serene evenings.',
+          category: 'Furniture',
+          imageUrl: 'https://images.unsplash.com/photo-1519947486511-46149fa0a254?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 2,
+          name: 'Aurora Pendant Light',
+          price: 740,
+          oldPrice: 980,
+          description: 'A sculptural glow for modern interiors.',
+          category: 'Lighting',
+          imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 3,
+          name: 'Silk Travel Set',
+          price: 320,
+          oldPrice: 450,
+          description: 'Refined essentials for elevated trips.',
+          category: 'Accessories',
+          imageUrl: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80'
+        }
+      ];
+
+      function loadData(key, fallback) {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : fallback;
+      }
+
+      function saveData(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+
+      function getUsers() {
+        const seeded = loadData(storageKeys.users, []);
+        if (seeded.length === 0) {
+          const adminUser = {
+            id: 1,
+            name: 'Admin Luxe',
+            email: 'admin@luxeforall.com',
+            password: 'admin123',
+            role: 'admin'
+          };
+          saveData(storageKeys.users, [adminUser]);
+          return [adminUser];
+        }
+        return seeded;
+      }
+
+      function getProducts() {
+        const seeded = loadData(storageKeys.products, []);
+        if (seeded.length === 0) {
+          saveData(storageKeys.products, defaultProducts);
+          return defaultProducts;
+        }
+        return seeded;
+      }
+
+      let users = getUsers();
+      let products = getProducts();
+      let currentUser = loadData(storageKeys.currentUser, null);
+
+      const signupForm = document.getElementById('signupForm');
+      const loginForm = document.getElementById('loginForm');
+      const statusMessage = document.getElementById('statusMessage');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const editForm = document.getElementById('editForm');
+      const adminSection = document.getElementById('adminSection');
+      const productGrid = document.getElementById('productGrid');
+
+      function setStatus(message) {
+        statusMessage.textContent = message;
+      }
+
+      function formatCurrency(value) {
+        return `₦${Number(value || 0).toLocaleString('en-NG')}`;
+      }
+
+      function normalizeEmail(email) {
+        return email.trim().toLowerCase();
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function renderProducts() {
+        productGrid.innerHTML = '';
+
+        products.forEach((product) => {
+          const card = document.createElement('article');
+          card.className = 'card product-card';
+          card.innerHTML = `
+            <img class="product-image" src="${product.imageUrl || 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80'}" alt="${product.name}" />
+            <div class="pill">${product.category || 'Luxury'}</div>
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <div class="meta">
+              <span class="price-tag">${formatCurrency(product.price)}</span>
+              <span class="old-price">${formatCurrency(product.oldPrice)}</span>
+            </div>
+            <a class="btn btn-primary order-btn" href="order.html?product=${product.id}">Order now</a>
+            ${currentUser && currentUser.role === 'admin' ? '<button class="btn btn-secondary edit-btn" type="button">Edit item</button>' : ''}
+          `;
+
+          if (currentUser && currentUser.role === 'admin') {
+            card.querySelector('.edit-btn').addEventListener('click', () => openEditForm(product));
+          }
+
+          productGrid.appendChild(card);
+        });
+      }
+
+      function updateAuthUI() {
+        document.querySelectorAll('.tab').forEach((tab) => tab.classList.remove('active'));
+        const activeTab = currentUser ? 'login' : 'signup';
+        document.querySelector(`[data-panel="${activeTab}"]`).classList.add('active');
+
+        signupForm.classList.toggle('hidden', !!currentUser);
+        loginForm.classList.toggle('hidden', !currentUser || currentUser.role === 'admin');
+        logoutBtn.classList.toggle('hidden', !currentUser);
+        adminSection.classList.toggle('hidden', !(currentUser && currentUser.role === 'admin'));
+
+        if (currentUser) {
+          setStatus(`Welcome back, ${currentUser.name}. ${currentUser.role === 'admin' ? 'Admin editing is enabled.' : 'You can browse the collection.'}`);
+        } else {
+          setStatus('Create an account or log in to access admin editing.');
+        }
+
+        renderProducts();
+      }
+
+      function resetEditForm() {
+        document.getElementById('editId').value = '';
+        document.getElementById('editName').value = '';
+        document.getElementById('editCategory').value = '';
+        document.getElementById('editImage').value = '';
+        document.getElementById('editPrice').value = '';
+        document.getElementById('editOldPrice').value = '';
+        document.getElementById('editDescription').value = '';
+      }
+
+      function openEditForm(product) {
+        document.getElementById('editId').value = product.id;
+        document.getElementById('editName').value = product.name;
+        document.getElementById('editCategory').value = product.category || '';
+        document.getElementById('editImage').value = product.imageUrl || '';
+        document.getElementById('editPrice').value = product.price;
+        document.getElementById('editOldPrice').value = product.oldPrice;
+        document.getElementById('editDescription').value = product.description;
+        adminSection.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      signupForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const user = {
+          id: Date.now(),
+          name: document.getElementById('signupName').value.trim(),
+          email: normalizeEmail(document.getElementById('signupEmail').value),
+          password: document.getElementById('signupPassword').value,
+          role: document.getElementById('signupRole').value
+        };
+
+        if (!user.name || !user.email || !user.password) return;
+        if (!isValidEmail(user.email)) {
+          setStatus('Please enter a valid email address, such as yourname@gmail.com.');
+          return;
+        }
+
+        const exists = users.some((entry) => entry.email.toLowerCase() === user.email.toLowerCase());
+        if (exists) {
+          setStatus('That email already exists. Please login instead.');
+          return;
+        }
+
+        users.push(user);
+        saveData(storageKeys.users, users);
+        currentUser = user;
+        saveData(storageKeys.currentUser, currentUser);
+        signupForm.reset();
+        updateAuthUI();
+      });
+
+      loginForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const email = normalizeEmail(document.getElementById('loginEmail').value);
+        const password = document.getElementById('loginPassword').value;
+
+        if (!isValidEmail(email)) {
+          setStatus('Please enter a valid email address, such as yourname@gmail.com.');
+          return;
+        }
+
+        const match = users.find((user) => user.email.toLowerCase() === email && user.password === password);
+        if (!match) {
+          setStatus('Login failed. Try admin@luxeforall.com with password admin123 or use a Gmail address you signed up with.');
+          return;
+        }
+
+        currentUser = match;
+        saveData(storageKeys.currentUser, currentUser);
+        loginForm.reset();
+        updateAuthUI();
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        currentUser = null;
+        saveData(storageKeys.currentUser, null);
+        updateAuthUI();
+      });
+
+      editForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!currentUser || currentUser.role !== 'admin') return;
+
+        const id = document.getElementById('editId').value;
+        const newProduct = {
+          id: id ? Number(id) : Date.now(),
+          name: document.getElementById('editName').value.trim(),
+          category: document.getElementById('editCategory').value.trim() || 'Luxury',
+          imageUrl: document.getElementById('editImage').value.trim(),
+          price: Number(document.getElementById('editPrice').value),
+          oldPrice: Number(document.getElementById('editOldPrice').value || 0),
+          description: document.getElementById('editDescription').value.trim()
+        };
+
+        if (!newProduct.name || !newProduct.price) {
+          setStatus('Please add a name and sale price.');
+          return;
+        }
+
+        if (id) {
+          products = products.map((product) => (product.id === Number(id) ? newProduct : product));
+          setStatus('Item updated successfully.');
+        } else {
+          products = [newProduct, ...products];
+          setStatus('New product added successfully.');
+        }
+
+        saveData(storageKeys.products, products);
+        editForm.reset();
+        updateAuthUI();
+      });
+
+      document.getElementById('newProductBtn').addEventListener('click', () => {
+        resetEditForm();
+        adminSection.scrollIntoView({ behavior: 'smooth' });
+        setStatus('Ready to add a new luxury product.');
+      });
+
+      document.querySelectorAll('.tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach((entry) => entry.classList.remove('active'));
+          tab.classList.add('active');
+          const panel = tab.dataset.panel;
+          signupForm.classList.toggle('hidden', panel !== 'signup');
+          loginForm.classList.toggle('hidden', panel !== 'login');
+        });
+      });
+
+      updateAuthUI();
+    </script>
+  </body>
+</html>
